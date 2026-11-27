@@ -13,7 +13,18 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de instalación, `pip check`, `python -m pytest -q`, comprobación de imports y verificación de `.gitignore` en esta sesión. La revisión del estudiante queda pendiente.
 
-## Entradas 02–10
+## Entrada 02 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 3: implementar la ingesta y segmentación de los tres manuales.
+- **Prompt/instrucción exacta a Codex:** “siguienre”, interpretado como aprobación para iniciar el siguiente incremento después del scaffold publicado.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Crear un parser Markdown determinista con metadatos de documento/sección, probar los tres manuales y detenerse antes del commit para revisión.
+- **Archivos editados por Codex:** `src/ingest.py`, `tests/test_ingest.py` y esta entrada de bitácora. No se modificaron los manuales, evaluaciones ni la interfaz.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió `5 passed in 0.08s`.
+- **Error o riesgo detectado (si lo hubo):** El primer borrador del parser intentaba cerrar una sección sin pasar sus líneas al constructor.
+- **Cómo se descubrió, solución y retest:** La revisión estática antes de probarlo detectó el defecto; se reemplazó por un acumulador de líneas por sección y el retest completo terminó con 5 pruebas exitosas.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit para este incremento; diff y pruebas pendientes de revisión del supervisor.
+
+## Entradas 03–10
 Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
