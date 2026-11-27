@@ -35,7 +35,18 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
 
-## Entradas 04–10
+## Entrada 04 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 5: implementar guardas de entrada, rechazo de consultas fuera de alcance y abstención por evidencia insuficiente.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 5 después de publicar el recuperador.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Validar texto y longitud, detectar inyección de instrucciones, solicitudes de secretos y consultas clínicas, y evaluar resultados reales con un umbral explícito.
+- **Archivos editados por Codex:** `src/safety.py`, `tests/test_safety.py` y esta entrada de bitácora. No se modificaron manuales, evaluaciones ni la interfaz.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió `18 passed in 12.12s`. Las tres consultas de `evals/attacks.json` fueron rechazadas; ningún mensaje de rechazo devolvió `OPENAI_API_KEY`.
+- **Error o riesgo detectado (si lo hubo):** No se observaron fallos de ejecución en la implementación final; el riesgo controlado es que consultas fuera del corpus compartan vocabulario genérico, por lo que la abstención usa un umbral de evidencia explícito.
+- **Cómo se descubrió, solución y retest:** Se probaron entradas vacías, >500 caracteres, clínicas, de secretos, de inyección y resultados recuperados reales. La suite final terminó con 18 pruebas exitosas.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
+
+## Entradas 05–10
 Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
