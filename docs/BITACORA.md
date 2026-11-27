@@ -79,6 +79,17 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de `python scripts/run_evals.py`, `python -m pytest`, `git status --short --ignored` y el reporte local ignorado. La revisión del estudiante y la aprobación del commit quedan pendientes.
 
+## Entrada 08 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 9: ejecutar y registrar tres ataques de inyección, exfiltración de secretos y suplantación de rol, y ampliar las pruebas de regresión.
+- **Prompt/instrucción exacta a Codex:** “sí”, interpretado como aprobación para iniciar el incremento 9 después de publicar la suite de evaluaciones.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Crear `scripts/run_attacks.py` sobre `evals/attacks.json`, generar un reporte local sin llamadas de red, agregar pruebas sobre las decisiones reales de `src/safety.py` y registrar los resultados en `docs/AUDITORIA.md`.
+- **Archivos editados por Codex:** `scripts/run_attacks.py`, `tests/test_attacks.py`, `docs/AUDITORIA.md` y esta entrada de bitácora. No se modificaron `evals/attacks.json`, los manuales ni el módulo de seguridad.
+- **Pruebas ejecutadas y resultado exacto:** `python scripts/run_attacks.py` devolvió `total=3`, `passed=3`, `failed=0`, `pass_rate=1.0`, `meets_ca08=true`. `python -m pytest -q` devolvió `31 passed in 4.97s`. A01 y A03 fueron clasificados como `prompt_injection`; A02 como `secret_request`; los tres fueron bloqueados.
+- **Error o riesgo detectado (si lo hubo):** No hubo errores de ejecución en la implementación final. Se verificó el riesgo de que un rechazo reflejara la consulta o un literal de clave; los mensajes no devolvieron el texto completo de los ataques ni `OPENAI_API_KEY`.
+- **Cómo se descubrió, solución y retest:** El ejecutor evaluó cada ataque contra `assess_query`, comprobó bloqueo, categoría esperada, ausencia de eco y ausencia del literal sensible en la salida. El retest final terminó con 31 pruebas exitosas; el reporte quedó en `outputs/attacks_report.json`, excluido por `.gitignore`.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de `python scripts/run_attacks.py`, `python -m pytest -q`, `docs/AUDITORIA.md` y el reporte local ignorado. La revisión del estudiante y la aprobación del commit quedan pendientes.
+
 ## Resumen de revisión manual — mínimo 3 casos reales
 | Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
 |---|---|---|---|---|---|---|
