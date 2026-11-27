@@ -24,7 +24,18 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit para este incremento; diff y pruebas pendientes de revisión del supervisor.
 
-## Entradas 03–10
+## Entrada 03 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 4: implementar recuperación TF-IDF y similitud coseno con resultados top-k trazables.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 4 después de publicar la ingesta.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Crear un índice local determinista sobre los 18 fragmentos, ponderar el título de sección junto con el cuerpo, devolver metadatos y puntuación, y probar consultas del corpus y una consulta fuera de alcance.
+- **Archivos editados por Codex:** `src/retrieval.py`, `tests/test_retrieval.py` y esta entrada de bitácora. No se modificaron los manuales, evaluaciones ni la interfaz.
+- **Pruebas ejecutadas y resultado exacto:** La primera suite devolvió `2 failed, 10 passed`; tras las correcciones, `python -m pytest -q` devolvió `12 passed in 2.42s`.
+- **Error o riesgo detectado (si lo hubo):** La primera ponderación daba prioridad a DOC-002/sección 1 en una consulta sobre alarmas; además, una prueba esperaba similitud cero con una consulta fuera del corpus, aunque existían coincidencias genéricas.
+- **Cómo se descubrió, solución y retest:** Se inspeccionaron los puntajes reales. Se dio mayor peso al título de sección y se cambió la prueba a un umbral explícito de evidencia `min_score=0.25`, renombrándola para reflejar similitud baja. El retest completo terminó con 12 pruebas exitosas.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
+
+## Entradas 04–10
 Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
