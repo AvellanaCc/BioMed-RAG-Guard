@@ -57,7 +57,18 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
 
-## Entradas 06–10
+## Entrada 06 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 7: integrar ingesta, recuperación, seguridad y respuesta en una interfaz Streamlit en español.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 7 después de publicar la capa de respuesta.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Crear `app.py` con consulta, historial de sesión, modo documental explícito, fragmentos recuperados y referencias verificadas; probar el arranque sin API key.
+- **Archivos editados por Codex:** `app.py`, `tests/test_app.py` y esta entrada de bitácora. No se modificaron manuales, evaluaciones ni módulos de dominio existentes.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió `27 passed in 4.96s`. `streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false` mostró `Local URL: http://localhost:8501`; el proceso se detuvo manualmente después de verificar el arranque.
+- **Error o riesgo detectado (si lo hubo):** La revisión detectó que una consulta rechazada podía conservarse literalmente en el historial de sesión.
+- **Cómo se descubrió, solución y retest:** Se cambió el historial para guardar solo `[Consulta rechazada: categoría]` cuando la validación falla, sin conservar el texto introducido. El retest terminó con 27 pruebas y el arranque de Streamlit volvió a mostrar la URL local.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
+
+## Entradas 07–10
 Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
