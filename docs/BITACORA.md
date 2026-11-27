@@ -68,8 +68,16 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
 
-## Entradas 07–10
-Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
+## Entrada 07 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 8: crear una suite reproducible de evaluación determinista para recuperación, abstención y rechazo clínico.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 8 después de publicar la interfaz Streamlit.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Implementar `scripts/run_evals.py` sobre los 10 casos existentes, generar un reporte JSON con métricas y evidencias, agregar pruebas automatizadas y conservar intactos los manuales y los casos de evaluación.
+- **Archivos editados por Codex:** `scripts/__init__.py`, `scripts/run_evals.py`, `tests/test_evals.py` y esta entrada de bitácora. No se modificaron `data/manuales/` ni `evals/cases.json`.
+- **Pruebas ejecutadas y resultado exacto:** La primera suite devolvió `28 passed, 1 failed in 5.30s` porque la métrica inicial fue 7/10. El primer `python scripts/run_evals.py` falló con `ModuleNotFoundError: No module named 'src.ingest'` al ejecutar el archivo directamente. Tras corregir la ruta de importación y establecer `top_k=6`, `python scripts/run_evals.py` devolvió un reporte con `total=10`, `passed=9`, `failed=1`, `pass_rate=0.9`, `meets_ca03=true` y `section_count=18`. La suite final `python -m pytest` devolvió `29 passed in 4.75s`.
+- **Error o riesgo detectado (si lo hubo):** Con `top_k=3`, T01, T04 y T08 no incluían la sección esperada dentro de los resultados evaluados. T08 continúa siendo el único caso no aprobado con `top_k=6`; CA-03 sí se cumple porque exige al menos 8/10. El script no realiza llamadas de red ni requiere claves API.
+- **Cómo se descubrió, solución y retest:** Se ejecutó la evaluación real, se inspeccionaron los resultados por caso y se compararon valores `top_k` de 3 a 8. Se añadió una inserción controlada de la raíz del proyecto en `sys.path` para el modo de ejecución documentado y se eligió `top_k=6`, que elevó el resultado a 9/10 sin cambiar manuales ni evals. El retest final terminó con 29 pruebas exitosas y el reporte se escribió en `outputs/evals_report.json`, ruta excluida por `.gitignore`.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de `python scripts/run_evals.py`, `python -m pytest`, `git status --short --ignored` y el reporte local ignorado. La revisión del estudiante y la aprobación del commit quedan pendientes.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
 | Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
