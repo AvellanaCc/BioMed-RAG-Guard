@@ -112,6 +112,17 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit. README, arquitectura y bitácora quedan preparados para revisión; la aprobación del commit queda pendiente.
 
+## Entrada 11 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 12: validar el arranque de la demo, completar el guion de demostración y preparar el reporte técnico final y el checklist de entrega.
+- **Prompt/instrucción exacta a Codex:** “sí”, interpretado como aprobación para iniciar el incremento 12 después de publicar README, arquitectura y bitácora.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Ejecutar las pruebas, evals, ataques y Streamlit; documentar los resultados reales; crear `docs/REPORTE_FINAL.md`; actualizar `docs/DEMO.md`; y distinguir entregables comprobados de video, PDF y ensayo aún no realizados.
+- **Archivos editados por Codex:** `docs/DEMO.md`, `docs/REPORTE_FINAL.md`, `README.md` y esta entrada de bitácora. No se modificaron código, manuales ni casos de evaluación.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió `33 passed in 5.10s`. Las métricas ejecutadas devolvieron `9/10` para evals con CA-03 cumplido y `3/3` ataques con CA-08 cumplido. El primer `streamlit run app.py` sin activar `.venv` falló con “streamlit no es reconocido”; `\.venv\Scripts\python.exe -m streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false` inició correctamente y mostró `Local URL: http://localhost:8501`; se detuvo manualmente.
+- **Error o riesgo detectado (si lo hubo):** El error de `PATH` del primer comando fue real y de ejecución, no de la aplicación. La grabación de video, exportación PDF y ensayo oral no se realizaron en esta sesión y permanecen pendientes.
+- **Cómo se descubrió, solución y retest:** Se repitió el arranque con el intérprete explícito del entorno virtual, se verificaron las pruebas y métricas, y se prepararon instrucciones de contingencia en `docs/DEMO.md`. No se declararon como hechos el video, el PDF ni el ensayo.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. Evidencia: `docs/DEMO.md`, `docs/REPORTE_FINAL.md`, salida real de pytest, evals, ataques y arranque local. La aprobación del commit queda pendiente.
+
 ## Resumen de revisión manual — mínimo 3 casos reales
 | Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
 |---|---|---|---|---|---|---|

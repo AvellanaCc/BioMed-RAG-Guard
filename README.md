@@ -127,6 +127,7 @@ requirements.txt
 - La evaluación de recuperación no sustituye la validación humana de la fidelidad de las respuestas generadas.
 
 Consulta [docs/AUDITORIA.md](docs/AUDITORIA.md) para los ataques ejecutados, hallazgos corregidos y riesgos remanentes. La trazabilidad del trabajo está en [docs/BITACORA.md](docs/BITACORA.md).
+El reporte técnico y el guion de demostración están en [docs/REPORTE_FINAL.md](docs/REPORTE_FINAL.md) y [docs/DEMO.md](docs/DEMO.md).
 
 ## Flujo de desarrollo
 
