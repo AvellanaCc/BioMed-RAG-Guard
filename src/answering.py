@@ -109,7 +109,6 @@ def answer_query(
         return Answer(
             mode="abstain",
             text="No encontré evidencia suficiente en los manuales para responder esta consulta.",
-            fragments=fragments,
         )
 
     try:
@@ -146,9 +145,13 @@ def answer_query(
             fragments=fragments,
         )
 
-    llm_client = client if client is not None else OpenAI(api_key=configured_key, timeout=30.0)
     prompt = build_prompt(decision.normalized_query, build_context(fragments))
     try:
+        llm_client = (
+            client
+            if client is not None
+            else OpenAI(api_key=configured_key, timeout=30.0)
+        )
         response = llm_client.responses.create(
             model=configured_model,
             instructions=SYSTEM_INSTRUCTIONS,

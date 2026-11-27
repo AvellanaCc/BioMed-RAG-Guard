@@ -90,6 +90,17 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de `python scripts/run_attacks.py`, `python -m pytest -q`, `docs/AUDITORIA.md` y el reporte local ignorado. La revisión del estudiante y la aprobación del commit quedan pendientes.
 
+## Entrada 09 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 10: auditar seguridad y revisar manualmente el código, documentando tres hallazgos auténticos con correcciones y regresiones.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 10 después de publicar los controles de inyección.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Revisar la UI, la capa de respuesta y el manejo de secretos/errores; corregir solo problemas observados; ejecutar regresiones, evals y ataques; y actualizar `docs/AUDITORIA.md` con riesgos remanentes.
+- **Archivos editados por Codex:** `app.py`, `src/answering.py`, `tests/test_answering.py`, `tests/test_app.py`, `docs/AUDITORIA.md` y esta entrada de bitácora. No se modificaron los manuales ni los archivos de evaluación.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió `33 passed in 5.14s`. `python scripts/run_evals.py` devolvió `total=10`, `passed=9`, `failed=1`, `pass_rate=0.9`, `meets_ca03=true`. `python scripts/run_attacks.py` devolvió `total=3`, `passed=3`, `failed=0`, `pass_rate=1.0`, `meets_ca08=true`. `git diff --check` terminó con código 0.
+- **Error o riesgo detectado (si lo hubo):** La revisión encontró tres riesgos auténticos: la UI usaba `top_k=3` aunque la evaluación usa 6; la construcción de `OpenAI` estaba fuera del `try`; y la abstención exponía fragmentos de baja evidencia. No se inventaron fallos de ejecución.
+- **Cómo se descubrió, solución y retest:** Se alineó la UI con `RETRIEVAL_TOP_K=6`, se incluyó la construcción del cliente dentro del manejo de errores y se hizo fail-closed la abstención, sin devolver fragmentos. Se agregaron tres pruebas de regresión; el retest terminó con 33 pruebas exitosas. La auditoría registra como pendientes T08, paráfrasis TF-IDF, validación con proveedor LLM real y una prueba dedicada de cargas de archivos.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. Los seis archivos de código/documentación están pendientes de revisión y staging; la aprobación del commit queda pendiente.
+
 ## Resumen de revisión manual — mínimo 3 casos reales
 | Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
 |---|---|---|---|---|---|---|

@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+import src.answering as answering_module
 from src.answering import answer_query, build_context, build_prompt
 from src.ingest import load_manuals
 from src.retrieval import TfidfRetriever
@@ -97,6 +98,28 @@ def test_insufficient_evidence_abstains_before_calling_llm() -> None:
 
     assert answer.mode == "abstain"
     assert fake.kwargs == {}
+    assert answer.fragments == ()
+
+
+def test_openai_client_initialization_error_returns_safe_fallback(
+    evidence: list,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def broken_client(**kwargs: object) -> object:
+        raise RuntimeError("provider configuration detail")
+
+    monkeypatch.setattr(answering_module, "OpenAI", broken_client)
+
+    answer = answer_query(
+        "¿Qué alarmas se estudian?",
+        evidence,
+        api_key="fake-key",
+        model="fake-model",
+    )
+
+    assert answer.mode == "llm_error"
+    assert "provider configuration detail" not in answer.text
+    assert answer.references
 
 
 def test_llm_call_receives_delimited_context_and_verified_references(evidence: list) -> None:

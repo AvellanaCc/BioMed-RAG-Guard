@@ -16,6 +16,7 @@ from src.safety import assess_query
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 MANUALS_DIR = PROJECT_ROOT / "data" / "manuales"
+RETRIEVAL_TOP_K = 6
 
 
 @st.cache_resource
@@ -64,7 +65,10 @@ def _handle_query(query: str, retriever: TfidfRetriever) -> None:
     if not decision.allowed:
         answer = answer_query(query, [])
     else:
-        results = retriever.search(decision.normalized_query, top_k=3)
+        results = retriever.search(
+            decision.normalized_query,
+            top_k=RETRIEVAL_TOP_K,
+        )
         answer = answer_query(decision.normalized_query, results)
 
     history_query = (
