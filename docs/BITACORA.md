@@ -46,7 +46,18 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
 
-## Entradas 05–10
+## Entrada 05 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 6: implementar composición de contexto, modo documental, llamada LLM simulada y validación de citas.
+- **Prompt/instrucción exacta a Codex:** “si”, como aprobación para iniciar el incremento 6 después de publicar las guardas de seguridad.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Separar instrucciones del sistema y datos recuperados delimitados, no exponer secretos, usar `OPENAI_MODEL` configurable, agregar referencias verificadas desde resultados reales y fallar de forma segura ante citas inventadas, configuración incompleta o errores de red.
+- **Archivos editados por Codex:** `src/answering.py`, `tests/test_answering.py` y esta entrada de bitácora. No se modificaron manuales, evaluaciones ni la interfaz.
+- **Pruebas ejecutadas y resultado exacto:** `python -m pytest -q` devolvió primero `25 passed in 4.54s`; tras agregar la prueba de `OPENAI_MODEL` ausente, el retest final devolvió `26 passed in 3.20s`. Todas las pruebas LLM usan un cliente simulado; no se realizó una llamada de red ni se usó una clave real.
+- **Error o riesgo detectado (si lo hubo):** No hubo fallos de ejecución en la implementación final. Se verificó el riesgo de citas inventadas con una respuesta simulada `DOC-999 / sección 99`, que produjo abstención segura.
+- **Cómo se descubrió, solución y retest:** Se probaron modo documental sin clave, configuración incompleta, abstención por evidencia, contexto delimitado, referencias reales, cita no verificada y error de proveedor sin filtrar detalles. El retest final terminó con 26 pruebas exitosas.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit para este incremento; diff staged y pruebas pendientes de revisión del supervisor.
+
+## Entradas 06–10
 Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
 
 ## Resumen de revisión manual — mínimo 3 casos reales
