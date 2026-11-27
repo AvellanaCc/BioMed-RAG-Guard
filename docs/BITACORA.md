@@ -1,0 +1,24 @@
+# Bitácora de desarrollo agéntico
+
+> **IMPORTANTE:** Plantilla por completar durante sesiones reales. No se declaran 10 sesiones realizadas.
+
+## Entrada 01 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar exclusivamente el incremento 2: esqueleto y dependencias.
+- **Prompt/instrucción exacta a Codex:** Aprobación del plan de 12 incrementos, de la arquitectura y de esta carpeta; verificar Python y Git, crear entorno virtual y `requirements.txt`, verificar `.gitignore`, crear estructura mínima y prueba básica, ejecutar instalación y pruebas, conservar los archivos existentes, registrar hechos y no hacer commit ni avanzar al incremento 3.
+- **Plan propuesto y decisión humana (aprobado/corregido):** El supervisor aprobó el plan completo y autorizó solo el incremento 2.
+- **Archivos editados por Codex:** `requirements.txt`, `pytest.ini`, `src/__init__.py`, `tests/__init__.py`, `tests/test_scaffold.py`, `scripts/.gitkeep` y esta entrada de bitácora. `.gitignore` no requirió cambios porque ya contenía las exclusiones verificadas.
+- **Pruebas ejecutadas y resultado exacto:** `python -m venv .venv` terminó sin salida y con código 0. La primera comprobación posterior a la instalación encontró que faltaban `streamlit`, `scikit-learn`, `openai` y `pytest`; se repitió `python -m pip install -r requirements.txt` y terminó con `Successfully installed ...`, incluyendo `streamlit-1.67.0`, `scikit-learn-1.9.1`, `openai-1.109.1` y `pytest-8.4.2`. La ejecución final del mismo comando devolvió `Requirement already satisfied` para las cinco dependencias directas y código 0. `python -m pip check` devolvió `No broken requirements found.`. Tras configurar pytest, `python -m pytest -q` devolvió `2 passed in 0.03s`. La comprobación final de imports devolvió `imports: ok` y las versiones instaladas. La verificación final encontró los tres manuales, ambos archivos de evals, `.env.example`, y ningún `.env`.
+- **Error o riesgo detectado (si lo hubo):** La carpeta no contiene `.git`; Git está instalado, pero el estado de repositorio no puede consultarse con `git status` hasta trabajar en un checkout o inicializar un repositorio con autorización. Además, el plugin integrado `cacheprovider` dejó abierto `pytest` después de completar las dos pruebas en este runtime de Windows.
+- **Cómo se descubrió, solución y retest:** Se comprobó con `Test-Path .git`, `git status --short --branch`, `pip show`, `pip check` y ejecuciones aisladas con `-p no:faulthandler` y `-p no:cacheprovider`. Se añadió `pytest.ini` con `testpaths = tests` y `addopts = -p no:cacheprovider`; el retest estándar terminó con `2 passed in 0.03s`. Un comando auxiliar de verificación usó erróneamente `dotenv.version` y falló con `AttributeError`; se corrigió usando `importlib.metadata.version('python-dotenv')`, con salida final correcta.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. Evidencia: salida real de instalación, `pip check`, `python -m pytest -q`, comprobación de imports y verificación de `.gitignore` en esta sesión. La revisión del estudiante queda pendiente.
+
+## Entradas 02–10
+Duplica el formato anterior por cada sesión relevante. Agrega entradas si son necesarias; no repitas la misma operación artificialmente para llegar a diez.
+
+## Resumen de revisión manual — mínimo 3 casos reales
+| Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
+|---|---|---|---|---|---|---|
+| 1 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+| 2 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+| 3 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |

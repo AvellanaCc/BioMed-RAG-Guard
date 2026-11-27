@@ -1,0 +1,15 @@
+Actúa como el agente desarrollador principal de mi proyecto final "BioMed-RAG Guard". Yo soy el arquitecto y supervisor; tú implementarás el código bajo mi aprobación.
+
+PRIMERO lee por completo AGENTS.md, docs/PRD.md, docs/ARQUITECTURA.md, docs/TAREAS_CODEX.md y revisa data/manuales/ y evals/. Si algún archivo no existe, indícalo; no lo inventes.
+
+TAREA ACTUAL: planificación de la implementación. NO modifiques ningún archivo, NO instales librerías, NO hagas commits todavía.
+
+Devuélveme en español:
+1. Qué construirás exactamente y cómo cumple las 4 fases de la actividad.
+2. Arquitectura propuesta y estructura final de carpetas.
+3. Plan de implementación en 10 a 12 incrementos pequeños, indicando archivos a crear/cambiar y criterio de aceptación de cada uno.
+4. Dependencias reales y comandos de instalación, ejecución, pruebas y evals.
+5. Riesgos y controles: citas inventadas, prompt injection, claves, datos clínicos y dependencia de la API.
+6. Qué harás en el primer incremento cuando yo apruebe el plan.
+
+Para cada incremento cumple Plan → Implementar → Probar → Revisar → Commit. La bitácora debe registrar hechos verificables, no inventados. Al terminar tu plan, DETENTE y espera mi aprobación.
