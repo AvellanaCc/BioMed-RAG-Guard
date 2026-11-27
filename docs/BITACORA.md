@@ -101,9 +101,20 @@
 - **Revisión del estudiante:** Pendiente.
 - **Commit/hash o evidencia:** Sin commit. Los seis archivos de código/documentación están pendientes de revisión y staging; la aprobación del commit queda pendiente.
 
+## Entrada 10 — 27 de noviembre de 2026
+- **Objetivo:** Ejecutar el incremento 11: completar el README operativo, alinear la documentación de arquitectura con el código y cerrar el registro con al menos diez entradas auténticas.
+- **Prompt/instrucción exacta a Codex:** “hazlo”, interpretado como aprobación para iniciar el incremento 11 después de publicar la auditoría de seguridad.
+- **Plan propuesto y decisión humana (aprobado/corregido):** Crear `README.md` sin reemplazar `README_INICIO.md`, documentar instalación, uso, pruebas, evaluaciones, límites y estructura; actualizar `docs/ARQUITECTURA.md`; y registrar la evidencia de esta sesión en la bitácora.
+- **Archivos editados por Codex:** `README.md`, `docs/ARQUITECTURA.md` y esta entrada de bitácora. No se modificaron código, manuales ni casos de evaluación.
+- **Pruebas ejecutadas y resultado exacto:** La evidencia de código vigente permanece en `python -m pytest -q` con `33 passed in 5.14s`, `python scripts/run_evals.py` con `9/10` y CA-03 cumplido, y `python scripts/run_attacks.py` con `3/3` y CA-08 cumplido. La revisión documental terminó con `git diff --check` correcto.
+- **Error o riesgo detectado (si lo hubo):** El paquete tenía `README_INICIO.md`, pero no tenía `README.md` operativo; se creó el documento final conservando el inicial. La documentación mantiene explícito que T08, el proveedor LLM real y la revisión humana de respuestas siguen pendientes.
+- **Cómo se descubrió, solución y retest:** Se compararon los comandos y límites de `AGENTS.md`, PRD, arquitectura y código; se documentaron los valores reales de `top_k`, umbral, conteo de secciones, pruebas, evaluaciones y ataques. No se modificaron fuentes ni evaluaciones.
+- **Revisión del estudiante:** Pendiente.
+- **Commit/hash o evidencia:** Sin commit. README, arquitectura y bitácora quedan preparados para revisión; la aprobación del commit queda pendiente.
+
 ## Resumen de revisión manual — mínimo 3 casos reales
 | Caso | Archivo/línea | Qué generó Codex | Por qué era incorrecto, inseguro o complejo | Evidencia | Corrección | Prueba posterior |
 |---|---|---|---|---|---|---|
-| 1 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| 2 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| 3 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+| 1 | `app.py:19,70` | UI con `top_k=3` | No coincidía con la profundidad evaluada y podía omitir secciones esperadas | T01/T04/T08; revisión y evals | `RETRIEVAL_TOP_K=6` | Prueba AppTest de T01 |
+| 2 | `src/answering.py:153` | Cliente OpenAI fuera del `try` | Un fallo de inicialización podía escapar sin fallback | Revisión estática | Inicialización dentro del manejo de errores | Prueba de inicialización fallida |
+| 3 | `src/answering.py:108-112` | Abstención devolvía fragmentos de baja evidencia | La UI podía mostrar contexto irrelevante | Consulta T09 y revisión de flujo | Abstención fail-closed sin fragmentos | Prueba de abstención sin fragmentos |
